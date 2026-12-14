@@ -4,7 +4,7 @@ All notable changes to quicgate are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/), and the project uses
 [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [1.21.2] - 2026-12-14
 
 ### Security
 - **Built with Go 1.27.5, with `golang.org/x/net` 0.64.0.** Five vulnerabilities published on
