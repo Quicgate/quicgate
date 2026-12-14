@@ -4,6 +4,20 @@ All notable changes to quicgate are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/), and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Security
+- **Built with Go 1.27.5, with `golang.org/x/net` 0.64.0.** Five vulnerabilities published on
+  2026-12-08 are in code that quicgate reaches: GO-2026-7052 (a backend that sends very many
+  trailers), GO-2026-7051 (long, invalid international host names), GO-2026-7037 (crafted
+  `Content-Type` and `Content-Disposition` headers) and GO-2026-7038 (crafted JSON) can each cost
+  excessive CPU or memory, and GO-2026-7049 can send a request meant for a site to an `https://`
+  outbound proxy instead. Images up to 1.21.1 were built with Go 1.27.4 or older.
+
+### Changed
+- Dependencies: quic-go 0.66.0, go-oidc 3.22.0, golang.org/x/crypto 0.60.0, modernc.org/sqlite
+  1.64.0 and go-jose 4.1.8.
+
 ## [1.21.1] - 2026-11-28
 
 ### Changed

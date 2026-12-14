@@ -5,7 +5,7 @@
 # The build stage runs on the builder's own platform and cross-compiles for the
 # target one (Go needs no emulator for that, and the binary has no cgo), so the
 # arm64 image costs a second compile instead of a compile under QEMU.
-FROM --platform=$BUILDPLATFORM golang:1.27.4-alpine@sha256:70bd7ddea8b6cbe5d6943cde279d6b67feb10cc924fb9100d1d8757c1575b280 AS build
+FROM --platform=$BUILDPLATFORM golang:1.27.5-alpine@sha256:116c17d8c68fa18fe4d06e6701246279c4640780f2b45d91282fa33b3bc8e3b1 AS build
 ARG VERSION=dev
 # Never let the go command switch to a different toolchain inside the build.
 ENV GOTOOLCHAIN=local
