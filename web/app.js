@@ -121,7 +121,9 @@ function setRoute(hash, replace) {
 }
 
 function switchPage(name, section, { replace = false } = {}) {
-  if (!pageLoaders[name]) name = 'overview';
+  // The name comes from the address bar: only pages of our own, not the names
+  // every object inherits ("constructor").
+  if (!Object.hasOwn(pageLoaders, name)) name = 'overview';
   for (const b of $('pagenav').children) b.classList.toggle('is-active', b.dataset.page === name);
   for (const p of Object.keys(pageLoaders)) $(`page-${p}`).hidden = p !== name;
   if (sectionNavs[name]) showSection(name, section);

@@ -18,6 +18,7 @@ import (
 	"strconv"
 	"strings"
 	"time"
+	"unicode"
 
 	"github.com/coreos/go-oidc/v3/oidc"
 	"golang.org/x/oauth2"
@@ -686,11 +687,14 @@ func (g *oidcGate) handleCallback(w http.ResponseWriter, r *http.Request) {
 // safeReturn keeps a post-login destination on this host: only ever a relative
 // path. The value came back through a signed cookie, but defence in depth
 // costs one check. Browsers treat a backslash as a path separator in some
-// positions, so "/\evil.com" can become protocol-relative; CR/LF would split
-// the header.
+// positions, so "/\evil.com" can become protocol-relative. They also drop tabs
+// and line breaks from a URL, which turns "/\t/evil.com" into "//evil.com", and
+// CR/LF would split the header: no control character is accepted at all.
 func safeReturn(dest string) string {
-	if !strings.HasPrefix(dest, "/") || strings.HasPrefix(dest, "//") ||
-		strings.ContainsAny(dest, "\\\r\n") {
+	if !strings.HasPrefix(dest, "/") || strings.HasPrefix(dest, "//") || strings.HasPrefix(dest, "/\\") {
+		return "/"
+	}
+	if strings.ContainsFunc(dest, func(c rune) bool { return c == '\\' || unicode.IsControl(c) }) {
 		return "/"
 	}
 	return dest

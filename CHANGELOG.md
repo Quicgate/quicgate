@@ -4,6 +4,17 @@ All notable changes to quicgate are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/), and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Fixed
+- An address ending in a name such as `#/constructor` left the admin interface on a broken page. It
+  opens the overview now, like any other unknown page.
+
+### Security
+- The page a login returns to can no longer contain control characters. Browsers drop a tab from an
+  address, so one in the right place could have led to another site. No way to get one there is known:
+  Go already refuses such a request.
+
 ## [1.21.3] - 2026-12-28
 
 ### Changed
