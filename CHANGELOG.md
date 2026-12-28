@@ -4,6 +4,16 @@ All notable changes to quicgate are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/), and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [1.21.3] - 2026-12-28
+
+### Changed
+- **Dependencies are up to date.** quic-go 0.67.0, golang.org/x/net 0.65.0, golang.org/x/crypto
+  0.62.0, klauspost/compress 1.21.0 and libdns/transip 1.3.1. quic-go fixes a possible crash when
+  connections arrive while the HTTP/3 server shuts down, and limits the memory a connection can hold.
+- The release image is built with a refreshed `golang:1.27.5-alpine`; the Go version is the same.
+- Certificates through TransIP DNS: the new TransIP library no longer logs in again by itself when
+  TransIP rejects a stored token. quicgate now asks it to, so this keeps working as before.
+
 ## [1.21.2] - 2026-12-14
 
 ### Security

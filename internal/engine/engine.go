@@ -301,7 +301,18 @@ func (e *Engine) dnsSolver() acmez.Solver {
 			return nil
 		}
 		return &certmagic.DNS01Solver{DNSManager: certmagic.DNSManager{
-			DNSProvider: &transip.Provider{AuthLogin: cfg.Login, PrivateKey: cfg.PrivateKey},
+			DNSProvider: &transip.Provider{
+				AuthLogin:  cfg.Login,
+				PrivateKey: cfg.PrivateKey,
+				// The library's defaults plus 401: without it, a token TransIP no
+				// longer accepts is kept, and every request fails, until it expires.
+				RetryCodes: []int{
+					http.StatusUnauthorized,
+					http.StatusRequestTimeout,
+					http.StatusTooManyRequests,
+					http.StatusInternalServerError,
+				},
+			},
 		}}
 	}
 	return nil
