@@ -10,8 +10,8 @@ require (
 	github.com/go-ldap/ldap/v3 v3.4.15
 	github.com/huin/goupnp v1.3.1
 	github.com/klauspost/compress v1.21.0
-	github.com/libdns/transip v1.3.1
-	github.com/mholt/acmez/v3 v3.1.7
+	github.com/libdns/transip v1.3.3
+	github.com/mholt/acmez/v3 v3.2.0
 	github.com/oschwald/maxminddb-golang v1.13.1
 	github.com/pires/go-proxyproto v0.16.0
 	github.com/pquerna/otp v1.5.0
